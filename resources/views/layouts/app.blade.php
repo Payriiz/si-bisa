@@ -506,13 +506,14 @@
     }
 
     @media (max-width: 860px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
       .app-shell { flex-direction: column; }
       .app-sidebar { display: none !important; }
       .mobile-topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.85rem 1.2rem;
+        padding: 0.85rem 1rem;
         background: var(--bg-card);
         border-bottom: 1px solid var(--border-color);
         position: sticky;
@@ -522,14 +523,21 @@
         box-shadow: var(--shadow-sm);
       }
       .app-main {
-        padding: 1.25rem 1rem !important;
+        padding: 1rem 0.9rem !important;
         max-width: 100% !important;
+      }
+      .app-main .card {
+        padding: 1.15rem !important;
+      }
+      .stage {
+        min-height: 240px;
       }
       .app-header-bar {
         display: none !important;
       }
     }
   </style>
+  @stack('head')
 
   <script>
     const DEF = {
@@ -849,6 +857,17 @@
           v.defaultMuted = true;
           v.playsInline = true;
 
+          const armFallbackTimer = () => {
+            clearTimeout(P.t);
+            if (!P.playing) return;
+            const realDurMs = (v.duration && isFinite(v.duration)) ? v.duration * 1000 : (it.durasi_ms || 2000);
+            const remainingMs = Math.max(realDurMs - (v.currentTime * 1000), 500);
+            const fallbackMs = remainingMs / (S.speed || 1) + 1500;
+            P.t = setTimeout(() => {
+              if (P.playing && v.ended) P.next();
+            }, fallbackMs);
+          };
+
           v.addEventListener('loadedmetadata', () => {
             if (timeEl && v.duration) timeEl.textContent = `0:00 / ${fmtTime(v.duration)}`;
           });
@@ -856,6 +875,13 @@
             if (timeEl && v.duration) {
               timeEl.textContent = `${fmtTime(v.currentTime)} / ${fmtTime(v.duration)}`;
             }
+          });
+          v.addEventListener('playing', armFallbackTimer);
+          v.addEventListener('waiting', () => clearTimeout(P.t));
+          v.addEventListener('pause', () => clearTimeout(P.t));
+          v.addEventListener('error', () => {
+            clearTimeout(P.t);
+            if (P.playing) P.t = setTimeout(P.next, 1500);
           });
 
           // Panggil load() sebelum play() sesuai rekomendasi browser mobile
@@ -866,28 +892,20 @@
           }
 
           // Mainkan video dengan penanganan promise play() aman
-          const playPromise = v.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(err => {
-              console.warn('Autoplay video dijeda oleh kebijakan browser mobile:', err);
-            });
-          }
-
-          // Lanjut ke kata berikutnya saat video selesai diputar
-          v.addEventListener('ended', () => {
-            if (P.playing) {
-              clearTimeout(P.t);
-              P.next();
-            }
-          });
-
-          // Fallback timer jika event ended tidak terpicu
           if (P.playing) {
-            const fallbackMs = Math.max((it.durasi_ms || 2000), 1000) / (S.speed || 1) + 600;
-            P.t = setTimeout(() => {
-              if (P.playing) P.next();
-            }, fallbackMs);
+            const playPromise = v.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(err => {
+                console.warn('Autoplay video dijeda oleh kebijakan browser mobile:', err);
+              });
+            }
           }
+
+          // Lanjut ke kata berikutnya saat video selesai diputar penuh
+          v.addEventListener('ended', () => {
+            clearTimeout(P.t);
+            if (P.playing) P.next();
+          });
         }
       } else {
         // Tipe media gambar / GIF
