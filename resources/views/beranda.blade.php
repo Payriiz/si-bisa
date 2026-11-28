@@ -226,7 +226,7 @@
     <div style="background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); border: 1.5px solid #BFDBFE; border-radius: var(--radius-lg); padding: 0.9rem 1.1rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.7rem;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <div style="font-size: 0.86em; color: #1e40af; line-height: 1.5;">
-        <b>Mode Real-time:</b> Bahasa isyarat langsung muncul setiap kata terdeteksi — tanpa perlu berhenti bicara dulu.
+        <b>Mode Real-time:</b> Bahasa isyarat langsung muncul setiap kata terdeteksi, tanpa perlu berhenti bicara dulu.
       </div>
     </div>
 
