@@ -910,6 +910,14 @@
       } else {
         // Tipe media gambar / GIF
         stage.innerHTML = `<img src="${esc(mediaUrl)}" alt="${esc(it.kata_dasar)}" style="max-width:100%; max-height:340px; border-radius:var(--radius-md); object-fit:contain;">`;
+        const img = stage.querySelector('img');
+        if (img) {
+          img.addEventListener('error', () => {
+            clearTimeout(P.t);
+            stage.innerHTML = `<div style="color:var(--txt-muted);text-align:center;padding:2rem 1rem;"><div style="font-size:0.95em;font-weight:600;color:var(--warning);margin-bottom:0.25rem;">Media isyarat "${esc(it.kata_dasar)}" tidak ditemukan di server</div><div style="font-size:0.82em;">Silakan unggah ulang file media melalui Panel Admin.</div></div>`;
+            if (P.playing) P.t = setTimeout(P.next, 1500);
+          });
+        }
         if (timeEl) {
           const durSec = (it.durasi_ms || 2000) / 1000;
           timeEl.textContent = `0:00 / ${fmtTime(durSec)}`;

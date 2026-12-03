@@ -217,6 +217,33 @@
     width: 100%;
     height: 70px;
   }
+  .hero-wave-track-1 {
+    animation: heroWaveMove 16s linear infinite;
+    will-change: transform;
+  }
+  .hero-wave-track-2 {
+    animation: heroWaveMoveReverse 11s linear infinite;
+    will-change: transform;
+  }
+  .hero-wave-track-3 {
+    animation: heroWaveMove 20s linear infinite;
+    will-change: transform;
+  }
+  @keyframes heroWaveMove {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-1440px, 0, 0); }
+  }
+  @keyframes heroWaveMoveReverse {
+    0%   { transform: translate3d(-1440px, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-wave-track-1,
+    .hero-wave-track-2,
+    .hero-wave-track-3 {
+      animation: none;
+    }
+  }
 
   /* ─── 3 FITUR UNGGULAN ─── */
   .figma-features-section {
@@ -540,6 +567,9 @@
       padding: 0 1rem;
       margin-bottom: 3rem;
     }
+    .hero-wave-svg {
+      height: 46px;
+    }
     .figma-footer {
       padding: 1.8rem 1rem;
     }
@@ -682,11 +712,17 @@
   </div>
 
   {{-- Wavy bottom decoration --}}
-  <div class="hero-wave-container">
+  <div class="hero-wave-container" aria-hidden="true">
     <svg class="hero-wave-svg" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
-      <path d="M0,25 C320,75 640,0 960,40 C1200,68 1360,25 1440,32 L1440,90 L0,90 Z" fill="rgba(59, 130, 246, 0.18)"></path>
-      <path d="M0,45 C380,85 760,18 1140,55 C1280,72 1380,48 1440,52 L1440,90 L0,90 Z" fill="rgba(37, 99, 235, 0.28)"></path>
-      <path d="M0,65 C420,95 840,42 1220,70 L1440,65 L1440,90 L0,90 Z" fill="var(--bg-page)"></path>
+      <g class="hero-wave-track-1">
+        <path d="M0,38 C240,72 480,4 720,38 C960,72 1200,4 1440,38 C1680,72 1920,4 2160,38 C2400,72 2640,4 2880,38 L2880,90 L0,90 Z" fill="rgba(59, 130, 246, 0.18)"></path>
+      </g>
+      <g class="hero-wave-track-2">
+        <path d="M0,52 C240,22 480,82 720,52 C960,22 1200,82 1440,52 C1680,22 1920,82 2160,52 C2400,22 2640,82 2880,52 L2880,90 L0,90 Z" fill="rgba(37, 99, 235, 0.28)"></path>
+      </g>
+      <g class="hero-wave-track-3">
+        <path d="M0,68 C240,86 480,50 720,68 C960,86 1200,50 1440,68 C1680,86 1920,50 2160,68 C2400,86 2640,50 2880,68 L2880,90 L0,90 Z" fill="var(--bg-page)"></path>
+      </g>
     </svg>
   </div>
 </section>
