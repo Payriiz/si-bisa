@@ -399,7 +399,7 @@
   /* ─── FOOTER ─── */
   .figma-footer {
     border-top: 1px solid var(--border-color);
-    padding: 2.2rem 1.5rem;
+    padding: 2rem 1.5rem;
     text-align: center;
     color: var(--txt-muted);
     font-size: 0.88em;
@@ -410,60 +410,78 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.95rem;
+    gap: 1rem;
   }
-  .footer-socials {
+  .footer-actions {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
     flex-wrap: wrap;
   }
-  .footer-social-link {
+  .footer-icon-btn {
+    width: 40px;
+    height: 40px;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-pill);
+    justify-content: center;
+    border-radius: 50%;
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--txt-sub);
-    font-weight: 600;
-    font-size: 0.92em;
     text-decoration: none;
     box-shadow: var(--shadow-sm);
     transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
   }
-  .footer-social-link svg {
-    flex-shrink: 0;
+  .footer-icon-btn svg {
     transition: transform var(--transition-fast);
   }
-  .footer-social-link:hover {
+  .footer-icon-btn:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
   }
-  .footer-social-link:hover svg {
+  .footer-icon-btn:hover svg {
     transform: scale(1.08);
   }
-  .footer-social-link.ig:hover {
+  .footer-icon-btn.ig:hover {
     border-color: #e1306c;
     color: #e1306c;
-    background: rgba(225, 48, 108, 0.06);
+    background: rgba(225, 48, 108, 0.08);
   }
-  .footer-social-link.gmail:hover {
+  .footer-icon-btn.gmail:hover {
     border-color: #ea4335;
     color: #ea4335;
-    background: rgba(234, 67, 53, 0.06);
+    background: rgba(234, 67, 53, 0.08);
   }
-  html[data-theme="gelap"] .footer-social-link.ig:hover {
+  html[data-theme="gelap"] .footer-icon-btn.ig:hover {
     border-color: #f472b6;
     color: #f472b6;
-    background: rgba(244, 114, 182, 0.12);
+    background: rgba(244, 114, 182, 0.14);
   }
-  html[data-theme="gelap"] .footer-social-link.gmail:hover {
+  html[data-theme="gelap"] .footer-icon-btn.gmail:hover {
     border-color: #f87171;
     color: #f87171;
-    background: rgba(248, 113, 113, 0.12);
+    background: rgba(248, 113, 113, 0.14);
+  }
+  .footer-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border-color);
+  }
+  .footer-admin-link {
+    color: var(--txt-sub);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+  .footer-admin-link:hover {
+    color: var(--primary);
+    background: var(--primary-light);
   }
 
   /* ─── RESPONSIVE RULES ─── */
@@ -525,12 +543,8 @@
     .figma-footer {
       padding: 1.8rem 1rem;
     }
-    .footer-socials {
+    .footer-actions {
       gap: 0.6rem;
-    }
-    .footer-social-link {
-      padding: 0.48rem 0.9rem;
-      font-size: 0.88em;
     }
   }
 </style>
@@ -782,31 +796,29 @@
   <div class="footer-inner">
     <p>Gunakan Google Chrome atau Microsoft Edge untuk pengalaman pengenalan suara optimal.</p>
 
-    <div class="footer-socials" aria-label="Kontak dan Media Sosial SI-BISA">
-      <a href="https://www.instagram.com/si_bisa.official/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="footer-social-link ig" aria-label="Instagram SI-BISA">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="footer-actions" aria-label="Kontak dan Tautan Footer SI-BISA">
+      <a href="https://www.instagram.com/si_bisa.official/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="footer-icon-btn ig" title="Instagram @si_bisa.official" aria-label="Instagram SI-BISA">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
-        <span>@si_bisa.official</span>
       </a>
 
-      <a href="mailto:sibisa.officials@gmail.com" class="footer-social-link gmail" aria-label="Email SI-BISA">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="mailto:sibisa.officials@gmail.com" class="footer-icon-btn gmail" title="Email sibisa.officials@gmail.com" aria-label="Email SI-BISA">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2"></rect>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
         </svg>
-        <span>sibisa.officials@gmail.com</span>
       </a>
-    </div>
 
-    <p>
-      <a href="/login" style="color:var(--txt-sub); font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <a href="/login" class="footer-admin-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         <span>Login Admin SI-BISA</span>
       </a>
-    </p>
+    </div>
   </div>
 </footer>
 
