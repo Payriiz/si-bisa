@@ -240,7 +240,7 @@
   <!-- Teks yang Dikenali (voice & manual) -->
   <div id="teksBox" style="margin-bottom: 1.2rem;">
     <label>Teks yang Dikenali</label>
-    <div id="teks" style="min-height: 48px; padding: 0.8rem 1.1rem; background: var(--bg-input); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); color: var(--txt-muted); opacity: 0.78; font-size: 0.93em; display: flex; align-items: center;">
+    <div id="teks" style="min-height: 48px; padding: 0.8rem 1.1rem; background: var(--bg-page); border: 1px dashed var(--border-color); border-radius: var(--radius-md); color: var(--txt-muted); opacity: 0.78; font-size: 0.93em; display: flex; align-items: center; cursor: default; user-select: text;">
       Hasil ucapan akan muncul di sini ...
     </div>
   </div>

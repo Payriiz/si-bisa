@@ -555,6 +555,19 @@ function hideWarn() {
   if (bladeWarn) bladeWarn.style.display = 'none';
 }
 
+const REMEMBER_KEY = 'sibisa_remember_email';
+const savedEmail = localStorage.getItem(REMEMBER_KEY);
+if (savedEmail) {
+  $('email').value = savedEmail;
+  $('remember').checked = true;
+  $('password').value = '';
+}
+$('remember').addEventListener('change', () => {
+  if (!$('remember').checked) {
+    localStorage.removeItem(REMEMBER_KEY);
+  }
+});
+
 async function login(){
   hideWarn();
   const email = $('email').value.trim();
@@ -574,9 +587,14 @@ async function login(){
       json: {
         email: email,
         password: password,
-        remember: $('remember').checked
+        remember: false
       }
     });
+    if ($('remember').checked) {
+      localStorage.setItem(REMEMBER_KEY, email);
+    } else {
+      localStorage.removeItem(REMEMBER_KEY);
+    }
     location.href = d.role === 'admin' ? '/admin' : '/app';
   } catch(e) {
     showWarn(e.data?.message || (e.data?.errors ? Object.values(e.data.errors).flat()[0] : e.message));
