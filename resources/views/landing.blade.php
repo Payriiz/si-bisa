@@ -5,7 +5,7 @@
 
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
+  html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
 
   /* ─── DESKTOP NAVBAR ─── */
   .figma-navbar {
@@ -250,6 +250,7 @@
     max-width: 1120px;
     margin: 4rem auto 4.5rem;
     padding: 0 1.5rem;
+    scroll-margin-top: 84px;
   }
   .features-grid {
     display: grid;
@@ -307,6 +308,7 @@
     max-width: 1120px;
     margin: 0 auto 5rem;
     padding: 0 1.5rem;
+    scroll-margin-top: 84px;
   }
   .steps-headline-wrap {
     text-align: center;
@@ -887,8 +889,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && drawer.classList.contains('open')) toggleDrawer(false);
   });
 
-  drawer.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', () => toggleDrawer(false));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        if (drawer.classList.contains('open')) toggleDrawer(false);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   });
 
   if (typeof applyS === 'function') applyS();

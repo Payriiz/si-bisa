@@ -22,8 +22,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0.6rem 1.15rem;
+  gap: 0.5rem;
+  padding: 0.62rem 1.25rem;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -31,6 +31,7 @@
   font-size: 0.88em;
   font-weight: 600;
   font-family: inherit;
+  line-height: 1;
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
   white-space: nowrap;
@@ -43,7 +44,69 @@
   color: var(--primary);
   box-shadow: var(--shadow-sm);
 }
-.mode-tab svg { flex-shrink: 0; }
+.mode-tab svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Voice Recorder UI */
+.voice-recorder-box {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 1.2rem;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  transition: border-color var(--transition-fast);
+}
+.voice-recorder-box.recording {
+  border-color: rgba(37, 99, 235, 0.45);
+}
+.voice-wave-bars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 22px;
+  margin-bottom: 0.55rem;
+}
+.voice-wave-bars span {
+  width: 3.5px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-color);
+  transition: background-color var(--transition-fast), height var(--transition-fast);
+}
+.voice-recorder-box.recording .voice-wave-bars span {
+  background: var(--primary);
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+.voice-recorder-box.recording .voice-wave-bars span:nth-child(2) { animation-delay: 0.12s; }
+.voice-recorder-box.recording .voice-wave-bars span:nth-child(3) { animation-delay: 0.24s; }
+.voice-recorder-box.recording .voice-wave-bars span:nth-child(4) { animation-delay: 0.36s; }
+.voice-recorder-box.recording .voice-wave-bars span:nth-child(5) { animation-delay: 0.18s; }
+.voice-recorder-box.paused .voice-wave-bars span {
+  background: var(--warning);
+  height: 8px;
+}
+@keyframes eqPulse {
+  0%, 100% { height: 6px; opacity: 0.55; }
+  50% { height: 20px; opacity: 1; }
+}
+.rec-timer {
+  font-size: 0.84em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--txt-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.35rem;
+}
+.voice-recorder-box.recording .rec-timer {
+  color: var(--primary);
+}
+.voice-recorder-box.paused .rec-timer {
+  color: var(--warning);
+}
 
 /* Tampilan HP: 2 tombol tersusun rapi & lega */
 @media (max-width: 600px) {
@@ -121,25 +184,33 @@
   <!-- PANEL 1: Masukan Suara                                        -->
   <!-- ============================================================ -->
   <div id="voiceSection" role="tabpanel">
-    <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem 1.2rem; text-align: center; margin-bottom: 1.2rem;">
-      <div id="micRing" style="width: 72px; height: 72px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: var(--shadow-sm); transition: all 0.3s ease; color: var(--txt-sub);">
+    <div id="voiceRecorderBox" class="voice-recorder-box">
+      <div id="micRing" style="width: 72px; height: 72px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.85rem; box-shadow: var(--shadow-sm); transition: all 0.3s ease; color: var(--txt-sub);">
         <span id="micIcon" style="display: flex; align-items: center; justify-content: center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
         </span>
       </div>
-      <div id="status" style="font-weight: 600; color: var(--txt-sub); font-size: 1em; margin-bottom: 1.2rem;">Siap Mendengarkan ...</div>
-      <div style="display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap;">
-        <button id="mulai" class="btn sec" style="padding: 0.6rem 1.3rem;">
+      <div class="voice-wave-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div id="recTimer" class="rec-timer">00:00</div>
+      <div id="status" style="font-weight: 600; color: var(--txt-sub); font-size: 0.96em; margin-bottom: 1.2rem;">Siap Mendengarkan ...</div>
+      <div style="display: flex; justify-content: center; gap: 0.55rem; flex-wrap: wrap;">
+        <button id="mulai" class="btn" style="padding: 0.6rem 1.3rem;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span>Mulai</span>
         </button>
-        <button id="jeda" class="btn sec" disabled style="padding: 0.6rem 1.3rem;">
+        <button id="jeda" class="btn sec" disabled style="padding: 0.6rem 1.2rem;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           <span>Jeda</span>
         </button>
-        <button id="stop" class="btn sec" disabled style="padding: 0.6rem 1.3rem;">
+        <button id="stop" class="btn sec" disabled style="padding: 0.6rem 1.2rem;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
           <span>Stop</span>
+        </button>
+        <button id="resetSuara" type="button" class="btn sec" style="padding: 0.6rem 1.2rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Reset</span>
         </button>
       </div>
     </div>
@@ -169,7 +240,7 @@
   <!-- Teks yang Dikenali (voice & manual) -->
   <div id="teksBox" style="margin-bottom: 1.2rem;">
     <label>Teks yang Dikenali</label>
-    <div id="teks" style="min-height: 48px; padding: 0.8rem 1.1rem; background: var(--bg-input); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); color: var(--txt-sub); font-size: 0.93em; display: flex; align-items: center;">
+    <div id="teks" style="min-height: 48px; padding: 0.8rem 1.1rem; background: var(--bg-input); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); color: var(--txt-muted); opacity: 0.78; font-size: 0.93em; display: flex; align-items: center;">
       Hasil ucapan akan muncul di sini ...
     </div>
   </div>
@@ -249,9 +320,38 @@ const P  = Player($('stage'), $('kata'), $('hitung'));
 
 let sessionId = localStorage.getItem('sibisa_session_id')
   ? parseInt(localStorage.getItem('sibisa_session_id')) : null;
-let rec      = null;
-let isPaused = false;
-let queue    = Promise.resolve();
+let rec       = null;
+let isPaused  = false;
+let queue     = Promise.resolve();
+let recSecs   = 0;
+let recIntv   = null;
+
+function fmtRecTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function startRecTimer(reset = false) {
+  clearInterval(recIntv);
+  if (reset) {
+    recSecs = 0;
+    $('recTimer').textContent = '00:00';
+  }
+  recIntv = setInterval(() => {
+    recSecs++;
+    $('recTimer').textContent = fmtRecTime(recSecs);
+  }, 1000);
+}
+
+function stopRecTimer(reset = false) {
+  clearInterval(recIntv);
+  recIntv = null;
+  if (reset) {
+    recSecs = 0;
+    $('recTimer').textContent = '00:00';
+  }
+}
 
 $('prev').onclick = P.prev;
 $('next').onclick = () => { P.playing = false; P.next(); };
@@ -305,16 +405,20 @@ const SVG_MIC_PAUSED = '<svg width="28" height="28" viewBox="0 0 24 24" fill="no
 // ================================================================
 function setVoiceUI(listening, paused = false) {
   $('mulai').disabled = listening && !paused;
-  $('jeda').disabled  = !listening;
+  $('jeda').disabled  = !listening || paused;
   $('stop').disabled  = !listening && !paused;
   const ring = $('micRing');
+  const box  = $('voiceRecorderBox');
+  box.classList.remove('recording', 'paused');
   if (listening && !paused) {
+    box.classList.add('recording');
     $('status').textContent = 'Mendengarkan ucapan Anda...';
     $('status').style.color = 'var(--primary)';
     $('micIcon').innerHTML  = SVG_MIC_ACTIVE;
     ring.style.borderColor  = 'var(--primary)';
     ring.style.animation    = 'pulseMic 1.8s infinite';
   } else if (paused) {
+    box.classList.add('paused');
     $('status').textContent = 'Perekaman dijeda';
     $('status').style.color = 'var(--warning)';
     $('micIcon').innerHTML  = SVG_MIC_PAUSED;
@@ -347,12 +451,18 @@ if (!SR) {
         if (r.isFinal) {
           const t = r[0].transcript.trim();
           $('teks').textContent = t;
+          $('teks').style.color = 'var(--txt-main)';
+          $('teks').style.opacity = '1';
           queue = queue.then(() => kirim(t, r[0].confidence));
         } else {
           interim += r[0].transcript;
         }
       }
-      if (interim) $('teks').textContent = interim + ' ...';
+      if (interim) {
+        $('teks').textContent = interim + ' ...';
+        $('teks').style.color = 'var(--txt-sub)';
+        $('teks').style.opacity = '1';
+      }
     };
 
     rec.onerror = e => {
@@ -361,23 +471,62 @@ if (!SR) {
       } else if (e.error !== 'no-speech') {
         $('warn').textContent = 'Error pengenalan suara: ' + e.error;
       }
+      stopRecTimer(false);
       setVoiceUI(false);
     };
 
-    rec.onend = () => { if (!isPaused) setVoiceUI(false); };
+    rec.onend = () => {
+      if (!isPaused) {
+        stopRecTimer(false);
+        setVoiceUI(false);
+      }
+    };
 
     $('mulai').onclick = () => {
-      $('warn').textContent = ''; isPaused = false;
-      try { rec.start(); setVoiceUI(true); } catch(err) { setVoiceUI(false); }
+      $('warn').textContent = '';
+      const wasPaused = isPaused;
+      isPaused = false;
+      try {
+        rec.start();
+        setVoiceUI(true);
+        startRecTimer(!wasPaused);
+      } catch(err) {
+        stopRecTimer(false);
+        setVoiceUI(false);
+      }
     };
     $('jeda').onclick = () => {
-      if (rec) { rec.stop(); isPaused = true; setVoiceUI(true, true); }
+      if (rec) {
+        rec.stop();
+        isPaused = true;
+        stopRecTimer(false);
+        setVoiceUI(true, true);
+      }
     };
     $('stop').onclick = () => {
-      if (rec) rec.stop(); isPaused = false; setVoiceUI(false);
+      if (rec) rec.stop();
+      isPaused = false;
+      stopRecTimer(false);
+      setVoiceUI(false);
     };
   } catch(err) { switchTab('manual'); }
 }
+
+$('resetSuara').onclick = () => {
+  if (rec) { try { rec.stop(); } catch(e) {} }
+  isPaused = false;
+  stopRecTimer(true);
+  setVoiceUI(false);
+  $('teks').textContent = 'Hasil ucapan akan muncul di sini ...';
+  $('teks').style.color = 'var(--txt-muted)';
+  $('teks').style.opacity = '0.78';
+  $('teksHasilBar').textContent = '— Belum ada terjemahan aktif —';
+  $('warn').textContent = '';
+  $('notFoundBox').classList.add('hidden');
+  $('notFoundBox').style.display = 'none';
+  $('notFoundWords').textContent = '';
+  P.clear();
+};
 
 // ================================================================
 // MODE 2: KETIK TEKS MANUAL
@@ -386,6 +535,8 @@ $('btnTerjemahManual').onclick = () => {
   const text = $('manualText').value.trim();
   if (!text) { $('warn').textContent = 'Silakan ketik kalimat terlebih dahulu.'; return; }
   $('teks').textContent = text;
+  $('teks').style.color = 'var(--txt-main)';
+  $('teks').style.opacity = '1';
   kirim(text, null);
 };
 

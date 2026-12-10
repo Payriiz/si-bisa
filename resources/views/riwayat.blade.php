@@ -56,7 +56,7 @@ async function muat(){
           <p style="color: var(--txt-sub); font-size: 0.93em; margin-bottom: 1.4rem; max-width:360px; margin-left:auto; margin-right:auto;">Belum ada hasil terjemahan yang disimpan untuk sesi ini. Mulai menerjemahkan di halaman Beranda.</p>
           <a class="btn sm" href="/app" style="text-decoration:none;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Mulai Terjemahkan di Beranda</span>
+            <span>Mulai Terjemahkan</span>
           </a>
         </div>
       `;

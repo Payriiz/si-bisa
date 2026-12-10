@@ -3,15 +3,9 @@
 @section('content')
 
 <!-- Header Akun -->
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem;">
-  <div>
-    <h2 style="font-size: 1.7em; font-weight: 700; color: var(--txt-main); margin: 0 0 0.1rem;">Akun</h2>
-    <p style="color: var(--txt-sub); font-size: 0.9em; margin: 0;">Profil dan pengaturan akun Anda.</p>
-  </div>
-  <a href="/" class="btn sec sm" style="text-decoration: none;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span>Landing Page</span>
-  </a>
+<div style="margin-bottom: 1.8rem;">
+  <h2 style="font-size: 1.7em; font-weight: 700; color: var(--txt-main); margin: 0 0 0.1rem;">Akun</h2>
+  <p style="color: var(--txt-sub); font-size: 0.9em; margin: 0;">Profil dan pengaturan akun Anda.</p>
 </div>
 
 <!-- Profil Card -->
@@ -29,20 +23,29 @@
 
 <!-- List Navigasi Akun -->
 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-  <div class="item-card" style="border-radius: var(--radius-lg); cursor: pointer;" onclick="alert('Fitur pengubahan profil sedang dalam pengembangan.')">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; color: var(--txt-sub); flex-shrink:0;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  <div class="card" style="border-radius: var(--radius-lg); padding: 0; margin: 0; overflow: hidden;">
+    <button type="button" id="profileToggleBtn" aria-expanded="false" aria-controls="profileExpandPanel" style="width: 100%; background: transparent; border: 0; padding: 1.15rem 1.4rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-family: inherit;">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; color: var(--txt-sub); flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <b style="color: var(--txt-main); display: block; font-size: 0.98em; margin-bottom:0.1rem;">Profile Saya</b>
+          <span style="color: var(--txt-sub); font-size: 0.85em;">Informasi akun yang sedang aktif.</span>
+        </div>
       </div>
-      <div>
-        <b style="color: var(--txt-main); display: block; font-size: 0.98em; margin-bottom:0.1rem;">Profile Saya</b>
-        <span style="color: var(--txt-sub); font-size: 0.85em;">Ubah nama, foto dan informasi akun.</span>
+      <span id="profileToggleIcon" style="width: 30px; height: 30px; border-radius: 50%; background: var(--bg-subtle); color: var(--txt-sub); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </span>
+    </button>
+    <div id="profileExpandPanel" style="display: none; padding: 0 1.4rem 1.2rem; border-top: 1px solid var(--border-color); color: var(--txt-sub); font-size: 0.88em; line-height: 1.6;">
+      <div style="padding-top: 0.9rem;">
+        Fitur pengubahan nama, foto profil, dan kata sandi sedang dalam tahap pengembangan.
       </div>
     </div>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt-muted); flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
   </div>
 
-  <a class="item-card" href="/pengaturan" style="border-radius: var(--radius-lg); text-decoration: none;">
+  <a class="item-card" href="/pengaturan" style="border-radius: var(--radius-lg); text-decoration: none; margin: 0;">
     <div style="display: flex; align-items: center; gap: 1rem;">
       <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; color: var(--txt-sub); flex-shrink:0;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -52,10 +55,9 @@
         <span style="color: var(--txt-sub); font-size: 0.85em;">Bahasa, tampilan, pemutaran, riwayat dan privasi.</span>
       </div>
     </div>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt-muted); flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
   </a>
 
-  <a class="item-card" id="adminLink" href="/admin" style="border-radius: var(--radius-lg); text-decoration: none; display: none;">
+  <a class="item-card" id="adminLink" href="/admin" style="border-radius: var(--radius-lg); text-decoration: none; display: none; margin: 0;">
     <div style="display: flex; align-items: center; gap: 1rem;">
       <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink:0;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -65,10 +67,9 @@
         <span style="color: var(--txt-sub); font-size: 0.85em;">CRUD video/foto kamus BISINDO (Khusus Admin).</span>
       </div>
     </div>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt-muted); flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
   </a>
 
-  <div class="item-card" id="keluarBtn" style="border-radius: var(--radius-lg); cursor: pointer; display: none;">
+  <div class="item-card" id="keluarBtn" style="border-radius: var(--radius-lg); cursor: pointer; display: none; margin: 0;">
     <div style="display: flex; align-items: center; gap: 1rem;">
       <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--danger-light); display: flex; align-items: center; justify-content: center; color: var(--danger); flex-shrink:0;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -78,12 +79,24 @@
         <span style="color: var(--txt-sub); font-size: 0.85em;">Keluar dari akun saat ini.</span>
       </div>
     </div>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt-muted); flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
   </div>
 </div>
 
 @push('scripts')
 <script>
+const profileBtn = $('profileToggleBtn');
+const profilePanel = $('profileExpandPanel');
+const profileIcon = $('profileToggleIcon');
+if (profileBtn && profilePanel) {
+  profileBtn.onclick = () => {
+    const isOpen = profilePanel.style.display === 'block';
+    profilePanel.style.display = isOpen ? 'none' : 'block';
+    profileBtn.setAttribute('aria-expanded', String(!isOpen));
+    if (profileIcon) {
+      profileIcon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+    }
+  };
+}
 (async () => {
   const u = await api('/api/me');
   if (!u) {

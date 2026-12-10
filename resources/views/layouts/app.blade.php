@@ -166,8 +166,12 @@
       box-shadow: var(--shadow-sm);
     }
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.4;
       cursor: not-allowed;
+      pointer-events: none;
+      background: var(--bg-input) !important;
+      color: var(--txt-muted) !important;
+      border-color: var(--border-color) !important;
       transform: none !important;
       box-shadow: none !important;
     }
@@ -240,9 +244,19 @@
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3.5px var(--primary-glow);
     }
+    input::placeholder, textarea::placeholder {
+      color: #94a3b8;
+      opacity: 0.72;
+    }
+    html[data-theme="gelap"] input::placeholder,
+    html[data-theme="gelap"] textarea::placeholder {
+      color: rgba(148, 163, 184, 0.45);
+      opacity: 1;
+    }
     input:disabled, textarea:disabled {
       background: var(--bg-subtle);
       color: var(--txt-muted);
+      opacity: 0.72;
       cursor: not-allowed;
       border-color: var(--border-color);
     }
@@ -356,6 +370,33 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1.8rem;
+      gap: 1rem;
+    }
+    .app-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88em;
+      color: var(--txt-muted);
+    }
+    .app-breadcrumb a {
+      color: var(--txt-sub);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    .app-breadcrumb a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+    .app-breadcrumb .bc-sep {
+      color: var(--txt-muted);
+      opacity: 0.65;
+      user-select: none;
+    }
+    .app-breadcrumb .bc-current {
+      color: var(--txt-main);
+      font-weight: 600;
     }
 
     /* Tabs */
@@ -500,6 +541,7 @@
       flex-direction: column;
       padding: 1.5rem 1.2rem;
       box-shadow: var(--shadow-lg);
+      overflow-y: auto;
     }
     .mobile-drawer.open {
       transform: translateX(0);
@@ -541,7 +583,7 @@
 
   <script>
     const DEF = {
-      theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'gelap' : 'terang',
+      theme: 'terang',
       size: 'sedang',
       speed: 1,
       autoplay: true,
@@ -684,20 +726,16 @@
       </div>
 
       <!-- Footer Sidebar Navigasi -->
-      <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.6rem;">
-        <a href="/" class="nav-link" style="color: var(--txt-sub);" title="Kembali ke Landing Page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <span>Landing Page</span>
-        </a>
+      <div style="margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.5rem;">
         @auth
           @if(auth()->user()->role === 'admin')
-            <a href="/admin" class="btn sm" style="text-decoration: none;">
+            <a href="/admin" class="btn sm" style="text-decoration: none; width: 100%;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
               <span>Panel Admin</span>
             </a>
           @endif
         @else
-          <a href="/login" class="btn sec sm" style="text-decoration: none;">
+          <a href="/login" class="btn sec sm" style="text-decoration: none; width: 100%;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Login Admin</span>
           </a>
@@ -708,29 +746,23 @@
     <!-- Main Workspace -->
     <main class="app-main">
       <div class="app-header-bar">
-        <!-- Tombol Kembali ke Landing Page -->
-        <a href="/" class="btn sec sm" style="text-decoration: none;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          <span>Landing Page</span>
-        </a>
+        <!-- Breadcrumb Navigasi -->
+        @php
+          $bcLabel = request()->is('app') ? 'Beranda'
+            : (request()->is('riwayat*') ? 'Riwayat Terjemahan'
+            : (request()->is('pengaturan') ? 'Pengaturan'
+            : (request()->is('akun') ? 'Akun' : 'Aplikasi')));
+        @endphp
+        <nav class="app-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Landing Page</a>
+          <span class="bc-sep" aria-hidden="true">/</span>
+          <span class="bc-current">{{ $bcLabel }}</span>
+        </nav>
 
-        <!-- Bar Kanan: Switch Tema + Login Admin + Avatar Profil -->
+        <!-- Bar Kanan: Switch Tema + Avatar Profil -->
         <div class="row" style="gap: 0.65rem;">
           <button type="button" class="theme-toggle-btn icon-btn" onclick="toggleTheme()" title="Ganti Tema">
           </button>
-          @guest
-            <a href="/login" class="btn sec sm" style="text-decoration: none;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Login Admin</span>
-            </a>
-          @else
-            @if(auth()->user()->role === 'admin')
-              <a href="/admin" class="btn sec sm" style="text-decoration: none;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                <span>Panel Admin</span>
-              </a>
-            @endif
-          @endguest
           <a href="/akun" class="icon-btn" title="Akun Saya">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </a>
