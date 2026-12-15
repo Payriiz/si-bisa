@@ -12,6 +12,18 @@
       "dest": "/public/build/$1"
     },
     {
+      "src": "/logo/(.*)",
+      "dest": "/public/logo/$1"
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "/public/images/$1"
+    },
+    {
+      "src": "/(favicon\\.png|favicon\\.ico|robots\\.txt)",
+      "dest": "/public/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.php"
     }
