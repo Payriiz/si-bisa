@@ -864,7 +864,10 @@
       try {
         if (url.startsWith('http://') || url.startsWith('https://')) {
           const u = new URL(url);
-          return u.pathname + u.search + u.hash;
+          if (u.pathname.startsWith('/storage/')) {
+            return u.pathname + u.search + u.hash;
+          }
+          return url;
         }
       } catch(e) {}
       return url;

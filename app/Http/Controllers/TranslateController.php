@@ -197,8 +197,8 @@ class TranslateController extends Controller
     }
 
     /**
-     * Pastikan URL media berbentuk path relatif diawali /storage/...
-     * agar otomatis mengikuti domain/host pengguna (termasuk tunnel & IP lokal).
+     * Pastikan URL media lokal berbentuk path relatif diawali /storage/...
+     * sementara URL eksternal (misal Cloudinary) tetap dipertahankan utuh.
      */
     protected function formatMediaUrl(?string $path): ?string
     {
@@ -206,10 +206,12 @@ class TranslateController extends Controller
             return null;
         }
 
-        // Jika path berupa full URL (misal http://127.0.0.1:8000/...), ambil path-nya saja
         if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
             $parsed = parse_url($path, PHP_URL_PATH);
-            return $parsed ? '/' . ltrim($parsed, '/') : $path;
+            if ($parsed && str_starts_with($parsed, '/storage/')) {
+                return $parsed;
+            }
+            return $path;
         }
 
         if (str_starts_with($path, '/storage/')) {

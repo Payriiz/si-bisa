@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\KamusIsyarat;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 class KamusAdminController extends Controller
@@ -36,7 +38,7 @@ class KamusAdminController extends Controller
         ]);
 
         $file = $r->file('media');
-        $path = $file->store('bisindo', 'public');
+        $path = $this->storeMediaFile($file);
 
         $kamus = KamusIsyarat::create([
             'kategori_id' => $r->kategori_id,
@@ -77,10 +79,8 @@ class KamusAdminController extends Controller
         }
 
         if ($file = $r->file('media')) {
-            if ($kamus->url_media && Storage::disk('public')->exists($kamus->url_media)) {
-                Storage::disk('public')->delete($kamus->url_media);
-            }
-            $data['url_media'] = $file->store('bisindo', 'public');
+            $this->deleteLocalMedia($kamus->url_media);
+            $data['url_media'] = $this->storeMediaFile($file);
             $data['tipe_media'] = $this->detectMediaType($file->extension());
         }
 
@@ -102,15 +102,59 @@ class KamusAdminController extends Controller
         $kamus = KamusIsyarat::find($id);
         abort_unless($kamus, 404, 'Isyarat tidak ditemukan');
 
-        if ($kamus->url_media && Storage::disk('public')->exists($kamus->url_media)) {
-            Storage::disk('public')->delete($kamus->url_media);
-        }
+        $this->deleteLocalMedia($kamus->url_media);
 
         $kamus->delete();
 
         return response()->json([
             'message' => 'Berhasil dihapus',
         ]);
+    }
+
+    /**
+     * Simpan file media ke Cloudinary jika dikonfigurasi, atau ke disk public lokal.
+     */
+    private function storeMediaFile(UploadedFile $file): string
+    {
+        $cloudName = env('CLOUDINARY_CLOUD_NAME');
+        $apiKey    = env('CLOUDINARY_API_KEY');
+        $apiSecret = env('CLOUDINARY_API_SECRET');
+
+        if ($cloudName && $apiKey && $apiSecret) {
+            $timestamp = time();
+            $folder    = 'sibisa/bisindo';
+            $signature = sha1("folder={$folder}&timestamp={$timestamp}{$apiSecret}");
+
+            $response = Http::timeout(60)
+                ->attach('file', file_get_contents($file->getRealPath()), $file->getClientOriginalName())
+                ->post("https://api.cloudinary.com/v1_1/{$cloudName}/auto/upload", [
+                    'api_key'   => $apiKey,
+                    'timestamp' => $timestamp,
+                    'folder'    => $folder,
+                    'signature' => $signature,
+                ]);
+
+            if ($response->successful() && $response->json('secure_url')) {
+                return $response->json('secure_url');
+            }
+
+            abort(502, 'Gagal mengunggah media ke Cloudinary: ' . ($response->json('error.message') ?? $response->status()));
+        }
+
+        return $file->store('bisindo', 'public');
+    }
+
+    /**
+     * Hapus file media lokal jika bukan URL eksternal.
+     */
+    private function deleteLocalMedia(?string $urlMedia): void
+    {
+        if (!$urlMedia || str_starts_with($urlMedia, 'http://') || str_starts_with($urlMedia, 'https://')) {
+            return;
+        }
+        if (Storage::disk('public')->exists($urlMedia)) {
+            Storage::disk('public')->delete($urlMedia);
+        }
     }
 
     /**
