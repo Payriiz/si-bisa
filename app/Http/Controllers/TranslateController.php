@@ -81,6 +81,13 @@ class TranslateController extends Controller
             $sesi = null;
             if ($sesiId) {
                 $sesi = SesiTerjemah::find($sesiId);
+                if ($sesi && $r->user()) {
+                    if ($sesi->user_id === null) {
+                        $sesi->update(['user_id' => $r->user()->id]);
+                    } elseif ((int) $sesi->user_id !== (int) $r->user()->id) {
+                        $sesi = null;
+                    }
+                }
             }
 
             if (!$sesi) {
@@ -138,7 +145,10 @@ class TranslateController extends Controller
             $query->whereHas('sesi', function ($q) use ($r) {
                 $q->where('user_id', $r->user()->id);
                 if ($r->filled('session_id')) {
-                    $q->where('id', $r->session_id);
+                    $q->orWhere(function ($sub) use ($r) {
+                        $sub->where('id', $r->session_id)
+                            ->whereNull('user_id');
+                    });
                 }
             });
         } elseif ($r->filled('session_id')) {

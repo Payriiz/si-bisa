@@ -4,6 +4,15 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KamusAdminController;
 use App\Http\Controllers\TranslateController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+// Fallback penyajian berkas storage publik saat symlink public/storage belum tersedia
+Route::get('/storage/{path}', function (string $path) {
+    $disk = Storage::disk('public');
+    abort_unless($disk->exists($path), 404);
+
+    return response()->file($disk->path($path));
+})->where('path', '.*');
 
 // Halaman Publik & Aplikasi
 Route::view('/', 'landing');

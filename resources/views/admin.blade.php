@@ -228,12 +228,19 @@ const say = (t, ok) => {
     : `<span style="display:inline-flex;align-items:center;gap:0.4rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>${esc(t)}</span>`;
 };
 
+const mediaUrl = u => {
+  if (!u) return '';
+  if (/^(https?:)?\/\//.test(u) || u.startsWith('/storage/')) return u;
+  return '/storage/' + u.replace(/^\/+/, '');
+};
+
 const prev = r => {
   const style = 'class="tbl-preview"';
+  const src = esc(mediaUrl(r.url_media));
   if (r.tipe_media === 'video') {
-    return `<video src="/storage/${esc(r.url_media)}" ${style} muted></video>`;
+    return `<video src="${src}" ${style} muted playsinline preload="metadata"></video>`;
   }
-  return `<img src="/storage/${esc(r.url_media)}" ${style} alt="${esc(r.kata_dasar)}">`;
+  return `<img src="${src}" ${style} alt="${esc(r.kata_dasar)}">`;
 };
 
 async function muat(){
@@ -332,7 +339,7 @@ function showPreviewFromUrl(urlMedia, tipeMedia, filename = '') {
   $('previewFileSize').textContent = 'Tersimpan di Server';
   $('previewFileType').textContent = tipeMedia || 'Media';
 
-  const fullUrl = '/storage/' + urlMedia;
+  const fullUrl = esc(mediaUrl(urlMedia));
   if (tipeMedia === 'video') {
     $('previewMediaStage').innerHTML = `<video src="${fullUrl}" controls autoplay muted playsinline style="max-width:100%; max-height:180px; object-fit:contain;"></video>`;
   } else {
