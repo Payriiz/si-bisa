@@ -81,10 +81,10 @@ class TranslateController extends Controller
             $sesi = null;
             if ($sesiId) {
                 $sesi = SesiTerjemah::find($sesiId);
-                if ($sesi && $r->user()) {
-                    if ($sesi->user_id === null) {
-                        $sesi->update(['user_id' => $r->user()->id]);
-                    } elseif ((int) $sesi->user_id !== (int) $r->user()->id) {
+                if ($sesi) {
+                    $ownerId = $sesi->user_id !== null ? (int) $sesi->user_id : null;
+                    $currentUserId = $r->user()?->id !== null ? (int) $r->user()->id : null;
+                    if ($ownerId !== $currentUserId) {
                         $sesi = null;
                     }
                 }
@@ -142,17 +142,12 @@ class TranslateController extends Controller
         $query = Terjemahan::query()->orderByDesc('created_at')->limit(50);
 
         if ($r->user()) {
-            $query->whereHas('sesi', function ($q) use ($r) {
-                $q->where('user_id', $r->user()->id);
-                if ($r->filled('session_id')) {
-                    $q->orWhere(function ($sub) use ($r) {
-                        $sub->where('id', $r->session_id)
-                            ->whereNull('user_id');
-                    });
-                }
-            });
+            $query->whereHas('sesi', fn ($q) => $q->where('user_id', $r->user()->id));
         } elseif ($r->filled('session_id')) {
-            $query->where('sesi_id', $r->session_id);
+            $query->whereHas('sesi', function ($q) use ($r) {
+                $q->where('id', $r->session_id)
+                    ->whereNull('user_id');
+            });
         } else {
             // Anonim tanpa session_id: lindungi privasi, jangan tampilkan data global
             return response()->json([]);
@@ -178,7 +173,11 @@ class TranslateController extends Controller
             if ($r->user()) {
                 abort_if($terjemahan->sesi?->user_id !== $r->user()->id, 403, 'Akses ditolak');
             } elseif ($r->filled('session_id')) {
-                abort_if((int) $terjemahan->sesi_id !== (int) $r->session_id, 403, 'Akses ditolak');
+                abort_if(
+                    $terjemahan->sesi?->user_id !== null || (int) $terjemahan->sesi_id !== (int) $r->session_id,
+                    403,
+                    'Akses ditolak'
+                );
             }
         }
 
