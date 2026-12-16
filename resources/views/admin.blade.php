@@ -53,6 +53,15 @@
   .badge-success { background: var(--success-light); color: #065f46; }
   .badge-muted { background: var(--bg-subtle); color: var(--txt-sub); border: 1px solid var(--border-color); }
   .tbl-preview { width: 72px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg-subtle); display: block; }
+  .swal2-popup {
+    background: var(--bg-card) !important;
+    color: var(--txt-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-xl) !important;
+    font-family: inherit !important;
+  }
+  .swal2-title, .swal2-html-container { color: var(--txt-main) !important; }
+  .swal2-html-container { color: var(--txt-sub) !important; }
 
   @media (max-width: 700px) {
     .admin-header { padding: 0.8rem 1rem; }
@@ -217,11 +226,35 @@
 </div>
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 let rows = [];
 
+const Toast = typeof Swal !== 'undefined'
+  ? Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      }
+    })
+  : null;
+
 const say = (t, ok) => {
   const el = $('msg');
+  if (Toast) {
+    el.innerHTML = '';
+    Toast.fire({
+      icon: ok ? 'success' : 'error',
+      title: ok ? 'Berhasil' : 'Perhatian',
+      text: t
+    });
+    return;
+  }
   el.style.color = ok ? 'var(--success)' : 'var(--danger)';
   el.innerHTML = ok
     ? `<span style="display:inline-flex;align-items:center;gap:0.4rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>${esc(t)}</span>`
@@ -279,7 +312,7 @@ function renderTable(){
       <td style="color:var(--txt-sub); font-size:0.9em; white-space:nowrap;">${r.durasi_ms} ms</td>
       <td>
         <label style="display:inline-flex; align-items:center; gap:0.45rem; cursor:pointer; margin:0;">
-          <input type="checkbox" ${r.is_active ? 'checked' : ''} style="width:auto; accent-color:var(--primary);" onchange="toggle(${r.id}, this.checked)">
+          <input type="checkbox" ${r.is_active ? 'checked' : ''} style="width:auto; accent-color:var(--primary);" onchange="toggle(${r.id}, this.checked, this)">
           <span class="badge ${r.is_active ? 'badge-success' : 'badge-muted'}">${r.is_active ? 'Aktif' : 'Nonaktif'}</span>
         </label>
       </td>
@@ -437,7 +470,22 @@ $('simpan').onclick = async () => {
 };
 
 async function hapus(id){
-  if (!confirm('Apakah Anda yakin ingin menghapus isyarat ini dari kamus?')) return;
+  if (typeof Swal !== 'undefined') {
+    const res = await Swal.fire({
+      title: 'Hapus Isyarat?',
+      text: 'Isyarat ini akan dihapus permanen dari kamus.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#64748b',
+      confirmButtonText: 'Ya, Hapus',
+      cancelButtonText: 'Batal',
+      reverseButtons: true
+    });
+    if (!res.isConfirmed) return;
+  } else if (!confirm('Apakah Anda yakin ingin menghapus isyarat ini dari kamus?')) {
+    return;
+  }
   try {
     await api('/api/kamus/' + id, {method: 'DELETE'});
     say('Isyarat berhasil dihapus.', true);
@@ -447,13 +495,15 @@ async function hapus(id){
   }
 }
 
-async function toggle(id, v){
+async function toggle(id, v, el){
   const fd = new FormData();
   fd.append('_method', 'PUT');
   fd.append('is_active', v ? 1 : 0);
   try {
     await api('/api/kamus/' + id, {method: 'POST', body: fd});
+    say(v ? 'Isyarat diaktifkan.' : 'Isyarat dinonaktifkan.', true);
   } catch(e) {
+    if (el) el.checked = !v;
     say('Gagal mengubah status: ' + e.message);
   }
 }
