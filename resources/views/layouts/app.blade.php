@@ -549,7 +549,7 @@
 
     @media (max-width: 860px) {
       html, body { max-width: 100%; overflow-x: hidden; }
-      .app-shell { flex-direction: column; min-height: auto; }
+      .app-shell { flex-direction: column; min-height: 0; }
       .app-sidebar { display: none !important; }
       .mobile-topbar {
         display: flex;

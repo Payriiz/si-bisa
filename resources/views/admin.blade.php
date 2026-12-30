@@ -67,42 +67,82 @@
   .swal2-title, .swal2-html-container { color: var(--txt-main) !important; }
   .swal2-html-container { color: var(--txt-sub) !important; }
 
-  @media (max-width: 700px) {
-    .admin-header { padding: 0.75rem 1rem; }
-    .admin-header-inner { gap: 0.65rem; }
+  .admin-brand-badge {
+    transform: translateY(5px);
+  }
+  .admin-mobile-burger {
+    display: none;
+  }
+  .admin-mobile-theme {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .admin-header {
+      padding: 0.85rem 1rem;
+      position: relative;
+    }
+    .admin-header-inner { gap: 0.6rem; }
     .admin-main { margin: 1.25rem auto 3rem; padding: 0 0.9rem; }
     .admin-form-grid { grid-template-columns: 1fr; }
     .admin-durasi-wrap { max-width: 100% !important; }
-    .admin-header-actions {
-      width: 100%;
-      justify-content: flex-end;
-      gap: 0.45rem !important;
-      padding-top: 0.45rem;
-      border-top: 1px solid var(--border-color);
-    }
-    .admin-header-actions .btn {
-      padding: 0.42rem 0.78rem;
-      font-size: 0.8em;
-    }
-    .admin-header-actions .icon-btn {
-      width: 34px;
-      height: 34px;
-      margin-right: auto;
-    }
+    .admin-header-actions { display: none !important; }
+    .admin-mobile-burger { display: inline-flex; }
+    .admin-mobile-theme { display: inline-flex; }
   }
 </style>
+
+<!-- Mobile Drawer Admin -->
+<div id="adminDrawerOverlay" class="mobile-drawer-overlay"></div>
+<nav id="adminDrawer" class="mobile-drawer" aria-label="Menu Admin Mobile">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem;">
+    <div style="display: flex; align-items: center; gap: 0.55rem;">
+      <a href="/" style="display: inline-flex; align-items: center; line-height: 0;">
+        <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 34px; width: auto; object-fit: contain;">
+        <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 34px; width: auto; object-fit: contain;">
+      </a>
+      <span class="badge badge-primary admin-brand-badge">ADMIN</span>
+    </div>
+    <button type="button" id="adminDrawerClose" class="icon-btn" aria-label="Tutup Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <div class="nav-links-wrap">
+    <a href="/" class="nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>Landing Page</span>
+    </a>
+    <a href="/app" class="nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Penerjemah</span>
+    </a>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+    <button type="button" id="keluarMobile" class="btn sm red" style="width: 100%;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Keluar</span>
+    </button>
+  </div>
+</nav>
 
 <div class="admin-wrapper">
   <!-- Header Bar Admin -->
   <header class="admin-header">
     <div class="admin-header-inner">
-      <div style="display:flex; align-items:center; gap:0.75rem;">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <button type="button" id="adminDrawerOpen" class="icon-btn admin-mobile-burger" aria-label="Buka Menu Admin">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
         <a class="brand-logo" href="/" style="margin-bottom:0; padding:0; display:inline-flex; align-items:center; line-height:0;">
           <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 36px; width: auto; object-fit: contain;">
           <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 36px; width: auto; object-fit: contain;">
         </a>
-        <span class="badge badge-primary" style="margin-top: 2px;">ADMIN</span>
+        <span class="badge badge-primary admin-brand-badge">ADMIN</span>
       </div>
+
+      <button type="button" class="theme-toggle-btn icon-btn admin-mobile-theme" onclick="toggleTheme()" title="Ganti Tema"></button>
 
       <div class="row admin-header-actions" style="gap: 0.6rem;">
         <button type="button" class="theme-toggle-btn icon-btn" onclick="toggleTheme()" title="Ganti Tema"></button>
@@ -541,10 +581,31 @@ async function toggle(id, v, el){
   }
 }
 
-$('keluar').onclick = async () => {
+const doLogout = async () => {
   await api('/api/logout', {method: 'POST'});
   location.href = '/login';
 };
+$('keluar').onclick = doLogout;
+if ($('keluarMobile')) $('keluarMobile').onclick = doLogout;
+
+(() => {
+  const openBtn  = $('adminDrawerOpen');
+  const closeBtn = $('adminDrawerClose');
+  const drawer   = $('adminDrawer');
+  const overlay  = $('adminDrawerOverlay');
+  if (!openBtn || !drawer || !overlay) return;
+  const toggle = open => {
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  openBtn.onclick = () => toggle(true);
+  if (closeBtn) closeBtn.onclick = () => toggle(false);
+  overlay.onclick = () => toggle(false);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) toggle(false);
+  });
+})();
 
 muat();
 </script>
