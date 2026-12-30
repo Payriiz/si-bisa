@@ -858,6 +858,21 @@
   function Player(stage, label, counter, timeDisplay){
     const P = {items:[], i:-1, t:null, playing:false};
     const timeEl = timeDisplay || document.getElementById('videoTime');
+    const playBtn = document.getElementById('play');
+    const SVG_PLAY  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+    const SVG_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+    const getSpeed = () => {
+      const sp = parseFloat(S.speed);
+      return (!isNaN(sp) && sp > 0) ? sp : 1;
+    };
+
+    const syncPlayBtn = () => {
+      if (!playBtn) return;
+      playBtn.innerHTML = P.playing ? SVG_PAUSE : SVG_PLAY;
+      playBtn.title = P.playing ? 'Jeda' : 'Putar';
+      playBtn.setAttribute('aria-label', P.playing ? 'Jeda' : 'Putar');
+    };
 
     const fmtTime = sec => {
       if (!sec || isNaN(sec) || !isFinite(sec)) return '0:00';
@@ -882,45 +897,71 @@
 
     const render = () => {
       clearTimeout(P.t);
+      syncPlayBtn();
       const it = P.items[P.i];
       if (!it) return;
 
+      const speed = getSpeed();
       const mediaUrl = toRelUrl(it.url_media);
       if (label) label.textContent = `${it.kata_asli} → ${it.kata_dasar}`;
       if (counter) counter.textContent = `Gerakan ${P.i+1} dari ${P.items.length}`;
 
       if (it.tipe_media === 'video') {
-        stage.innerHTML = `<video id="activeVideoPlayer" playsinline muted autoplay preload="auto" webkit-playsinline src="${esc(mediaUrl)}" style="max-width:100%; max-height:340px; border-radius:var(--radius-md); object-fit:contain;"></video>`;
+        stage.innerHTML = `<video id="activeVideoPlayer" playsinline muted ${P.playing ? 'autoplay' : ''} preload="auto" webkit-playsinline src="${esc(mediaUrl)}" style="max-width:100%; max-height:340px; border-radius:var(--radius-md); object-fit:contain;"></video>`;
 
         const v = stage.querySelector('video');
         if (v) {
-          v.playbackRate = S.speed || 1;
+          const applyRate = () => {
+            const sp = getSpeed();
+            v.defaultPlaybackRate = sp;
+            v.playbackRate = sp;
+          };
           v.muted = true;
           v.defaultMuted = true;
           v.playsInline = true;
+          applyRate();
 
           const armFallbackTimer = () => {
             clearTimeout(P.t);
             if (!P.playing) return;
+            applyRate();
             const realDurMs = (v.duration && isFinite(v.duration)) ? v.duration * 1000 : (it.durasi_ms || 2000);
             const remainingMs = Math.max(realDurMs - (v.currentTime * 1000), 500);
-            const fallbackMs = remainingMs / (S.speed || 1) + 1500;
+            const fallbackMs = remainingMs / getSpeed() + 1500;
             P.t = setTimeout(() => {
               if (P.playing && v.ended) P.next();
             }, fallbackMs);
           };
 
           v.addEventListener('loadedmetadata', () => {
+            applyRate();
             if (timeEl && v.duration) timeEl.textContent = `0:00 / ${fmtTime(v.duration)}`;
+          });
+          v.addEventListener('canplay', applyRate);
+          v.addEventListener('play', () => {
+            applyRate();
+            P.playing = true;
+            syncPlayBtn();
           });
           v.addEventListener('timeupdate', () => {
             if (timeEl && v.duration) {
               timeEl.textContent = `${fmtTime(v.currentTime)} / ${fmtTime(v.duration)}`;
             }
           });
-          v.addEventListener('playing', armFallbackTimer);
+          v.addEventListener('playing', () => {
+            applyRate();
+            P.playing = true;
+            syncPlayBtn();
+            armFallbackTimer();
+          });
           v.addEventListener('waiting', () => clearTimeout(P.t));
-          v.addEventListener('pause', () => clearTimeout(P.t));
+          v.addEventListener('pause', () => {
+            clearTimeout(P.t);
+            if (!v.ended) {
+              P.playing = false;
+              syncPlayBtn();
+            }
+          });
           v.addEventListener('error', () => {
             clearTimeout(P.t);
             if (P.playing) P.t = setTimeout(P.next, 1500);
@@ -932,13 +973,19 @@
           } catch(e) {
             console.warn('video.load error:', e);
           }
+          applyRate();
 
           // Mainkan video dengan penanganan promise play() aman
           if (P.playing) {
             const playPromise = v.play();
             if (playPromise !== undefined) {
-              playPromise.catch(err => {
+              playPromise.then(() => {
+                applyRate();
+                syncPlayBtn();
+              }).catch(err => {
                 console.warn('Autoplay video dijeda oleh kebijakan browser mobile:', err);
+                P.playing = false;
+                syncPlayBtn();
               });
             }
           }
@@ -965,7 +1012,7 @@
           timeEl.textContent = `0:00 / ${fmtTime(durSec)}`;
         }
         if (P.playing) {
-          P.t = setTimeout(P.next, (it.durasi_ms || 2000) / (S.speed || 1));
+          P.t = setTimeout(P.next, (it.durasi_ms || 2000) / speed);
         }
       }
     };
@@ -981,6 +1028,7 @@
         P.i = 0;
         render();
       }
+      syncPlayBtn();
     };
 
     P.next = () => {
@@ -995,6 +1043,7 @@
         clearTimeout(P.t);
         const v = stage.querySelector('video');
         if (v && !v.paused) v.pause();
+        syncPlayBtn();
       }
     };
 
@@ -1010,6 +1059,7 @@
       P.items = [];
       P.i = -1;
       P.playing = false;
+      syncPlayBtn();
       stage.innerHTML = '<div style="color:var(--txt-muted); text-align:center; padding:2rem;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:0.6rem; opacity:0.6;"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><div style="font-size:0.95em;">Visualisasi bahasa isyarat BISINDO akan ditampilkan di sini</div></div>';
       if (label) label.textContent = '';
       if (counter) counter.textContent = 'Gerakan 0 dari 0';
@@ -1017,13 +1067,25 @@
     };
 
     P.toggle = () => {
+      if (!P.items.length) return;
       P.playing = !P.playing;
+      syncPlayBtn();
       const v = stage.querySelector('video');
       if (P.playing){
         if (P.i >= P.items.length - 1 && !S.repeat) P.i = 0;
         if (v && v.paused) {
+          v.defaultPlaybackRate = getSpeed();
+          v.playbackRate = getSpeed();
           const p = v.play();
-          if (p !== undefined) p.catch(() => {});
+          if (p !== undefined) {
+            p.then(() => {
+              v.playbackRate = getSpeed();
+              syncPlayBtn();
+            }).catch(() => {
+              P.playing = false;
+              syncPlayBtn();
+            });
+          }
         } else {
           render();
         }
@@ -1033,6 +1095,7 @@
       }
     };
 
+    syncPlayBtn();
     return P;
   }
 </script>
