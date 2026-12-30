@@ -548,8 +548,8 @@
     }
 
     @media (max-width: 860px) {
-      html, body { max-width: 100%; overflow-x: hidden; }
-      .app-shell { flex-direction: column; }
+      html, body { max-width: 100%; overflow-x: clip; }
+      .app-shell { flex-direction: column; min-height: auto; }
       .app-sidebar { display: none !important; }
       .mobile-topbar {
         display: flex;
@@ -558,10 +558,8 @@
         padding: 0.85rem 1rem;
         background: var(--bg-card);
         border-bottom: 1px solid var(--border-color);
-        position: sticky;
-        top: 0;
+        position: relative;
         z-index: 100;
-        backdrop-filter: blur(10px);
         box-shadow: var(--shadow-sm);
       }
       .app-main {

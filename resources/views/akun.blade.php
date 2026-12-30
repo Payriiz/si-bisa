@@ -3,14 +3,14 @@
 @section('content')
 
 <!-- Header Akun -->
-<div style="margin-bottom: 1.8rem;">
+<div style="margin-bottom: 1.25rem;">
   <h2 style="font-size: 1.7em; font-weight: 700; color: var(--txt-main); margin: 0 0 0.1rem;">Akun</h2>
   <p style="color: var(--txt-sub); font-size: 0.9em; margin: 0;">Profil dan pengaturan akun Anda.</p>
 </div>
 
 <!-- Profil Card -->
-<div class="card" id="profilCard" style="text-align: center; padding: 2.4rem 1.5rem; border-radius: var(--radius-xl); margin-bottom: 1.5rem;">
-  <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary-light); border: 3px solid var(--border-color); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+<div class="card" id="profilCard" style="text-align: center; padding: 1.6rem 1.5rem; border-radius: var(--radius-xl); margin: 0 0 1rem;">
+  <div style="width: 72px; height: 72px; border-radius: 50%; background: var(--primary-light); border: 3px solid var(--border-color); margin: 0 auto 0.85rem; display: flex; align-items: center; justify-content: center; color: var(--primary);">
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
   </div>
   <b id="userName" style="font-size: 1.3em; color: var(--txt-main); display: block; margin-bottom: 0.3rem;">
@@ -22,7 +22,7 @@
 </div>
 
 <!-- List Navigasi Akun -->
-<div style="display: flex; flex-direction: column; gap: 0.75rem;">
+<div style="display: flex; flex-direction: column; gap: 0.65rem;">
   <div class="card" style="border-radius: var(--radius-lg); padding: 0; margin: 0; overflow: hidden;">
     <button type="button" id="profileToggleBtn" aria-expanded="false" aria-controls="profileExpandPanel" style="width: 100%; background: transparent; border: 0; padding: 1.15rem 1.4rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-family: inherit;">
       <div style="display: flex; align-items: center; gap: 1rem;">
