@@ -42,11 +42,15 @@
     align-items: flex-end;
   }
   .badge {
-    font-size: 0.75em;
-    padding: 0.2rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72em;
+    line-height: 1;
+    padding: 0.34rem 0.7rem;
     border-radius: var(--radius-pill);
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
   }
   .badge-primary { background: var(--primary-light); color: var(--primary); }
   .badge-warning { background: var(--warning-light); color: #92400e; }
@@ -77,11 +81,11 @@
   <header class="admin-header">
     <div class="admin-header-inner">
       <div style="display:flex; align-items:center; gap:0.75rem;">
-        <a class="brand-logo" href="/" style="margin-bottom:0; padding:0; display:flex; align-items:center; gap:0.6rem;">
-          <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 38px; width: auto; object-fit: contain;">
-          <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 38px; width: auto; object-fit: contain;">
+        <a class="brand-logo" href="/" style="margin-bottom:0; padding:0; display:inline-flex; align-items:center; line-height:0;">
+          <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 36px; width: auto; object-fit: contain;">
+          <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 36px; width: auto; object-fit: contain;">
         </a>
-        <span class="badge badge-primary">ADMIN</span>
+        <span class="badge badge-primary" style="margin-top: 2px;">ADMIN</span>
       </div>
 
       <div class="row admin-header-actions" style="gap: 0.6rem;">
