@@ -97,6 +97,9 @@
     left: 0;
     width: 290px;
     max-width: 86vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
     background: var(--bg-card);
     border-right: 1px solid var(--border-color);
     z-index: 999;

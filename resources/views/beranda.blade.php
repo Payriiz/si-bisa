@@ -195,6 +195,10 @@
       </div>
       <div id="recTimer" class="rec-timer">00:00</div>
       <div id="status" style="font-weight: 600; color: var(--txt-sub); font-size: 0.96em; margin-bottom: 1.2rem;">Siap Mendengarkan ...</div>
+      <div id="voiceWarn" class="hidden" style="display:none; margin: 0 auto 1rem; max-width: 480px; padding: 0.75rem 1rem; background: var(--danger-light); border: 1px solid rgba(239,68,68,0.35); border-radius: var(--radius-md); color: var(--danger); font-size: 0.88em; font-weight: 600; text-align: left; align-items: flex-start; gap: 0.55rem;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="voiceWarnText"></span>
+      </div>
       <div style="display: flex; justify-content: center; gap: 0.55rem; flex-wrap: wrap;">
         <button id="mulai" class="btn" style="padding: 0.6rem 1.3rem;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -433,8 +437,24 @@ function setVoiceUI(listening, paused = false) {
   }
 }
 
+function showVoiceWarn(msg) {
+  $('warn').textContent = msg || '';
+  const box = $('voiceWarn');
+  const txt = $('voiceWarnText');
+  if (!box || !txt) return;
+  if (msg) {
+    txt.textContent = msg;
+    box.classList.remove('hidden');
+    box.style.display = 'flex';
+  } else {
+    txt.textContent = '';
+    box.classList.add('hidden');
+    box.style.display = 'none';
+  }
+}
+
 if (!SR) {
-  $('warn').textContent = 'Browser tidak mendukung Web Speech API. Gunakan Google Chrome. Mode dialihkan ke Ketik Teks.';
+  showVoiceWarn('Browser tidak mendukung Web Speech API. Gunakan Google Chrome. Mode dialihkan ke Ketik Teks.');
   $('mulai').disabled = true;
   switchTab('manual');
 } else {
@@ -467,9 +487,11 @@ if (!SR) {
 
     rec.onerror = e => {
       if (['not-allowed','service-not-allowed'].includes(e.error)) {
-        $('warn').textContent = 'Izin mikrofon ditolak. Aktifkan izin atau gunakan tab Ketik Teks.';
+        showVoiceWarn('Izin mikrofon ditolak. Aktifkan izin mikrofon di pengaturan browser atau gunakan tab Ketik Teks.');
+      } else if (e.error === 'audio-capture') {
+        showVoiceWarn('Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.');
       } else if (e.error !== 'no-speech') {
-        $('warn').textContent = 'Error pengenalan suara: ' + e.error;
+        showVoiceWarn('Error pengenalan suara: ' + e.error);
       }
       stopRecTimer(false);
       setVoiceUI(false);
@@ -482,9 +504,37 @@ if (!SR) {
       }
     };
 
-    $('mulai').onclick = () => {
-      $('warn').textContent = '';
+    $('mulai').onclick = async () => {
+      showVoiceWarn('');
       const wasPaused = isPaused;
+
+      // Pastikan izin mikrofon dicek/diminta secara eksplisit agar penolakan langsung terdeteksi
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const perm = await navigator.permissions.query({ name: 'microphone' });
+          if (perm.state === 'denied') {
+            showVoiceWarn('Izin mikrofon ditolak. Aktifkan izin mikrofon di ikon gembok/pengaturan browser atau gunakan tab Ketik Teks.');
+            setVoiceUI(false);
+            return;
+          }
+        } catch(e) {}
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        } catch(err) {
+          if (err && ['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(err.name)) {
+            showVoiceWarn('Izin mikrofon ditolak. Aktifkan izin mikrofon di pengaturan browser atau gunakan tab Ketik Teks.');
+          } else {
+            showVoiceWarn('Gagal mengakses mikrofon: ' + (err?.message || 'Periksa perangkat audio Anda.'));
+          }
+          setVoiceUI(false);
+          return;
+        }
+      }
+
       isPaused = false;
       try {
         rec.start();
@@ -493,6 +543,7 @@ if (!SR) {
       } catch(err) {
         stopRecTimer(false);
         setVoiceUI(false);
+        showVoiceWarn('Gagal memulai pengenalan suara: ' + (err?.message || err));
       }
     };
     $('jeda').onclick = () => {
@@ -521,7 +572,7 @@ $('resetSuara').onclick = () => {
   $('teks').style.color = 'var(--txt-muted)';
   $('teks').style.opacity = '0.78';
   $('teksHasilBar').textContent = '— Belum ada terjemahan aktif —';
-  $('warn').textContent = '';
+  showVoiceWarn('');
   $('notFoundBox').classList.add('hidden');
   $('notFoundBox').style.display = 'none';
   $('notFoundWords').textContent = '';

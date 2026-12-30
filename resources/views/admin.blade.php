@@ -68,11 +68,27 @@
   .swal2-html-container { color: var(--txt-sub) !important; }
 
   @media (max-width: 700px) {
-    .admin-header { padding: 0.8rem 1rem; }
-    .admin-header-inner { gap: 0.5rem; }
-    .admin-main { padding: 0 0.9rem; }
+    .admin-header { padding: 0.75rem 1rem; }
+    .admin-header-inner { gap: 0.65rem; }
+    .admin-main { margin: 1.25rem auto 3rem; padding: 0 0.9rem; }
     .admin-form-grid { grid-template-columns: 1fr; }
-    .admin-header-actions .btn span { display: none; }
+    .admin-durasi-wrap { max-width: 100% !important; }
+    .admin-header-actions {
+      width: 100%;
+      justify-content: flex-end;
+      gap: 0.45rem !important;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .admin-header-actions .btn {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.8em;
+    }
+    .admin-header-actions .icon-btn {
+      width: 34px;
+      height: 34px;
+      margin-right: auto;
+    }
   }
 </style>
 
@@ -136,12 +152,12 @@
           <label style="margin-top:0">Kata Dasar (Sastrawi)</label>
           <input id="kata" type="text" placeholder="mis. makan, pagi, kamu" class="input-pill">
         </div>
-        <div style="max-width: 180px;">
+        <div class="admin-durasi-wrap" style="max-width: 180px;">
           <label style="margin-top:0">Durasi (ms)</label>
           <input id="durasi" type="number" value="2000" class="input-pill">
         </div>
         <div>
-          <label style="margin-top:0">Berkas Media (GIF/PNG/JPG/MP4/WEBM)</label>
+          <label style="margin-top:0">Berkas Media (GIF/PNG/JPG/MP4/WEBM, maks. 4 MB)</label>
           <input id="media" type="file" accept=".gif,.png,.jpg,.jpeg,.mp4,.webm" style="border-radius: var(--radius-pill); font-size: 0.85em; border: 1.5px solid var(--border-color); padding: 0.6rem 1rem; background: var(--bg-input); color: var(--txt-main); width:100%; cursor:pointer;">
         </div>
       </div>
@@ -385,9 +401,17 @@ function showPreviewFromUrl(urlMedia, tipeMedia, filename = '') {
   $('previewContainer').style.display = 'block';
 }
 
+const MAX_MEDIA_BYTES = 4 * 1024 * 1024; // 4 MB
+
 $('media').onchange = () => {
   const f = $('media').files[0];
   if (f) {
+    if (f.size > MAX_MEDIA_BYTES) {
+      say('Ukuran berkas terlalu besar (' + formatBytes(f.size) + '). Maksimal 4 MB.');
+      $('media').value = '';
+      $('previewContainer').style.display = 'none';
+      return;
+    }
     showPreviewFromFile(f);
   } else {
     const id = $('editId').value;
@@ -450,6 +474,11 @@ $('simpan').onclick = async () => {
   const id = $('editId').value;
   const kata = $('kata').value.trim();
   if (!kata) { say('Kata dasar wajib diisi.'); return; }
+  const mediaFile = $('media').files[0];
+  if (mediaFile && mediaFile.size > MAX_MEDIA_BYTES) {
+    say('Ukuran berkas terlalu besar. Maksimal 4 MB.');
+    return;
+  }
 
   const fd = new FormData();
   fd.append('kata_dasar', kata);

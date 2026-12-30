@@ -488,8 +488,8 @@
 
     /* Animations */
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @keyframes spin {
       from { transform: rotate(0deg); }
@@ -813,7 +813,12 @@
     if (o.json){ h['Content-Type']='application/json'; o.body = JSON.stringify(o.json); delete o.json; }
     const r = await fetch(url, {credentials:'same-origin', ...o, headers:{...h, ...(o.headers||{})}});
     let d = null; try { d = await r.json(); } catch(e){}
-    if (!r.ok) throw Object.assign(new Error(d?.message || 'Terjadi kesalahan sistem'), {status:r.status, data:d});
+    if (!r.ok) {
+      const msg = r.status === 413
+        ? 'Ukuran file terlalu besar untuk server (maksimal 4 MB).'
+        : (d?.message || 'Terjadi kesalahan sistem');
+      throw Object.assign(new Error(msg), {status:r.status, data:d});
+    }
     return d;
   }
   

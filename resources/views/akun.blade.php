@@ -116,13 +116,12 @@ if (profileBtn && profilePanel) {
 
   if (u.role === 'admin') {
     $('adminLink').style.display = 'flex';
+    $('keluarBtn').style.display = 'flex';
+    $('keluarBtn').onclick = async () => {
+      await api('/api/logout', {method:'POST'});
+      location.href = '/';
+    };
   }
-
-  $('keluarBtn').style.display = 'flex';
-  $('keluarBtn').onclick = async () => {
-    await api('/api/logout', {method:'POST'});
-    location.href = '/';
-  };
 })();
 </script>
 @endpush

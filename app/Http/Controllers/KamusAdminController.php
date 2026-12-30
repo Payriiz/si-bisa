@@ -33,7 +33,7 @@ class KamusAdminController extends Controller
         $r->validate([
             'kata_dasar' => 'required|string|max:100|unique:kamus_isyarat,kata_dasar',
             'kategori_id' => 'nullable|exists:kategori_isyarat,id',
-            'media' => 'required|file|mimes:gif,png,jpg,jpeg,mp4,webm|max:10240', // format/ukuran salah -> 422
+            'media' => 'required|file|mimes:gif,png,jpg,jpeg,mp4,webm|max:4096', // maks 4 MB (batas Vercel) -> 422
             'durasi_ms' => 'nullable|integer|min:500|max:10000',
         ]);
 
@@ -69,7 +69,7 @@ class KamusAdminController extends Controller
             'kategori_id' => 'nullable|exists:kategori_isyarat,id',
             'durasi_ms' => 'nullable|integer|min:500|max:10000',
             'is_active' => 'nullable|boolean',
-            'media' => 'nullable|file|mimes:gif,png,jpg,jpeg,mp4,webm|max:10240',
+            'media' => 'nullable|file|mimes:gif,png,jpg,jpeg,mp4,webm|max:4096',
         ]);
 
         $data = $r->only(['kategori_id', 'durasi_ms', 'is_active']);
