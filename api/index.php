@@ -25,6 +25,9 @@ putenv('APP_ROUTES_CACHE=/tmp/bootstrap/cache/routes-v7.php');
 putenv('APP_EVENTS_CACHE=/tmp/bootstrap/cache/events.php');
 putenv('LOG_CHANNEL=stderr');
 
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF']    = '/index.php';
+
 require __DIR__ . '/../vendor/autoload.php';
 
 $app = require_once __DIR__ . '/../bootstrap/app.php';

@@ -129,8 +129,8 @@
 
     /* Logo Switching */
     .logo-dark { display: none !important; }
-    .logo-light { display: inline-block !important; }
-    html[data-theme="gelap"] .logo-dark { display: inline-block !important; }
+    .logo-light { display: block !important; }
+    html[data-theme="gelap"] .logo-dark { display: block !important; }
     html[data-theme="gelap"] .logo-light { display: none !important; }
 
     /* Buttons */
@@ -634,7 +634,7 @@
       <button type="button" id="mobileDrawerOpen" class="icon-btn" aria-label="Buka Menu Navigasi">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
-      <a href="/" style="display: inline-flex; align-items: center;">
+      <a href="/" style="display: inline-flex; align-items: center; line-height: 0;">
         <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 34px; width: auto; object-fit: contain;">
         <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 34px; width: auto; object-fit: contain;">
       </a>
@@ -653,7 +653,7 @@
   <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
   <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu Navigasi Mobile">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
-      <a href="/" style="display: inline-flex; align-items: center;">
+      <a href="/" style="display: inline-flex; align-items: center; line-height: 0;">
         <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 38px; width: auto; object-fit: contain;">
         <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 38px; width: auto; object-fit: contain;">
       </a>
@@ -705,7 +705,7 @@
   <div class="app-shell">
     <!-- Desktop Sidebar Navigation -->
     <aside class="app-sidebar">
-      <a class="brand-logo" href="/" style="display: inline-flex; align-items: center; margin-bottom: 2.2rem; padding: 0 0.2rem;">
+      <a class="brand-logo" href="/" style="display: inline-flex; align-items: center; line-height: 0; margin-bottom: 2.2rem; padding: 0 0.2rem;">
         <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height: 44px; width: auto; max-width: 180px; object-fit: contain;">
         <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height: 44px; width: auto; max-width: 180px; object-fit: contain;">
       </a>

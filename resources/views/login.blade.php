@@ -448,7 +448,7 @@
     <div class="login-form-box">
       {{-- Mobile Logo Header --}}
       <div class="mobile-logo-header">
-        <a href="/" style="display:inline-block;">
+        <a href="/" style="display:inline-flex; align-items:center; justify-content:center; line-height:0;">
           <img src="{{ asset('logo/PACKAGES-04.png') }}" alt="SI-BISA" class="logo-light" style="height:52px; width:auto; object-fit:contain;">
           <img src="{{ asset('logo/SI-BISA Black.png') }}?v=2" alt="SI-BISA" class="logo-dark" style="height:52px; width:auto; object-fit:contain;">
         </a>
