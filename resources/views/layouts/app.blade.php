@@ -548,18 +548,22 @@
     }
 
     @media (max-width: 860px) {
-      html, body { max-width: 100%; overflow-x: hidden; }
-      .app-shell { flex-direction: column; min-height: 0; }
+      html, body { max-width: 100%; overflow-x: clip; }
+      .app-shell { flex-direction: column; min-height: 0; padding-top: 66px; }
       .app-sidebar { display: none !important; }
       .mobile-topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.85rem 1rem;
+        padding: 0.75rem 1rem;
+        height: 66px;
         background: var(--bg-card);
         border-bottom: 1px solid var(--border-color);
-        position: relative;
-        z-index: 100;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
         box-shadow: var(--shadow-sm);
       }
       .app-main {

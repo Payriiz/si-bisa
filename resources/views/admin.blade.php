@@ -78,9 +78,17 @@
   }
 
   @media (max-width: 760px) {
+    .admin-wrapper {
+      padding-top: 64px;
+    }
     .admin-header {
-      padding: 0.85rem 1rem;
-      position: relative;
+      padding: 0.75rem 1rem;
+      height: 64px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
     }
     .admin-header-inner { gap: 0.6rem; }
     .admin-main { margin: 1.25rem auto 3rem; padding: 0 0.9rem; }
